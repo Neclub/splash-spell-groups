@@ -35,7 +35,7 @@ jobs:
         if: steps.check.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         run: python scripts/update_spreadsheet.py
 
-      - name: Publish the spreadsheet
+      - name: Save the checked spell file version
         if: steps.update.outcome == 'success'
         env:
           CANDIDATE: ${{ runner.temp }}/patch_state.json
@@ -54,4 +54,19 @@ jobs:
             fi
             git commit -m "$message"
             git push origin HEAD
+          fi
+
+      - name: Publish the spreadsheet release
+        if: steps.check.outcome == 'success' && (steps.update.outcome == 'success' || steps.update.outcome == 'skipped')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Splash spells — last checked $(date -u +%Y-%m-%d)"
+          asset="Spell Groups/Splash Spells.xlsx"
+          notes="Spreadsheet of the five splash spell lines, compared with the live client on this date."
+          if gh release view splash-spells >/dev/null 2>&1; then
+            gh release edit splash-spells --title "$title" --notes "$notes" --latest
+            gh release upload splash-spells "$asset" --clobber
+          else
+            gh release create splash-spells "$asset" --title "$title" --notes "$notes" --latest
           fi
