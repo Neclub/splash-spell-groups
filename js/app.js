@@ -277,7 +277,7 @@ function applyHash() {
 function showUpdated(value) {
   const node = document.getElementById("last-updated");
   if (!node || !value) return;
-  node.textContent = `Last updated ${value}`;
+  node.textContent = value;
 }
 
 async function start() {
