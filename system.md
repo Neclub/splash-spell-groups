@@ -72,7 +72,7 @@ No other spell in the five lines was added, removed, or renamed. The other four 
 `index.html` is three columns, modeled on the Favors of Fortune Raids site:
 
 1. **Sidebar.** Brand, a link to the spreadsheet release, and class tabs for Cleric, Paladin, and Shaman.
-2. **Spell table.** One flat Name / Level table for the selected class, sorted highest level to lowest, then by spell ID. Companion spells are omitted.
+2. **Spell table.** One flat Name / Level table for the selected class, sorted highest level to lowest, then by spell ID. Companion spells are omitted. When a class has more than one splash line, a filter above the table can show All lines or one line (for example Healing Splash or Issuance of Holiness).
 3. **Spell panel.** Icon, name, live ID, effect slots, and detail rows from the cached EQResource page. Selecting or hovering a row fills the panel. Spell name links open EQResource in a new tab; icons and detail text are served from this repo.
 
 `js/app.js` loads `data/spells.json` once. There is no visitor-side build step. Open the site through GitHub Pages or a local web server; a plain `file://` open can fail because browsers block `fetch` of a local JSON file.
@@ -82,11 +82,14 @@ No other spell in the five lines was added, removed, or renamed. The other four 
 1. Read the five group ids and collect castable Cleric / Paladin / Shaman rows from the newest local `Spell Data/Live Spell Data/spells_us-*.txt`, or download live `spells_us.txt` when no local file is present.
 2. Fetch each spell’s EQResource live page and parse slots, detail rows, and the icon path the same way the FoF Raids site does.
 3. Download each distinct icon into `icons/` (`.jpe` is saved as `.jpg`).
-4. Write `data/spells.json` with relative icon paths such as `icons/99Target_Ring_AE0.jpg`.
+4. Write `data/spells.json` with relative icon paths such as `icons/99Target_Ring_AE0.jpg`, plus `group_id`, `group` (line name), and a `lines` list on each class.
 
 ```text
 py -3 scripts/build_site.py
+py -3 scripts/build_site.py --enrich-only
 ```
+
+`--enrich-only` refreshes group/line fields from the local spell files without re-fetching EQResource pages.
 
 ## Files
 

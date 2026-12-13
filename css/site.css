@@ -141,6 +141,42 @@ a:focus-visible,
   font-size: 16px;
 }
 
+.line-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.line-filter-btn {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.line-filter-btn:hover {
+  background: var(--panel-hover);
+  border-color: var(--gold);
+}
+
+.line-filter-btn.active {
+  background: var(--nav-active);
+  border-color: var(--accent);
+  color: #f4f1e6;
+}
+
+.line-filter-btn:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
 .spell-table {
   width: 100%;
   border-collapse: separate;

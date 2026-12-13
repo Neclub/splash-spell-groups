@@ -6,6 +6,8 @@ const spellPanel = document.getElementById("spell-panel");
 let data = null;
 let selectedClassId = "";
 let selectedSpellId = "";
+let selectedLineId = "all";
+const lineByClass = {};
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -78,6 +80,24 @@ function classById(id) {
   return (data.classes || []).find((item) => item.id === id) || data.classes[0];
 }
 
+function classLines(classInfo) {
+  if (classInfo.lines && classInfo.lines.length) return classInfo.lines;
+  const ordered = [];
+  const seen = new Set();
+  classInfo.spells.forEach((spell) => {
+    const lineId = String(spell.group_id || "");
+    if (!lineId || seen.has(lineId)) return;
+    seen.add(lineId);
+    ordered.push({ id: lineId, name: spell.group || lineId });
+  });
+  return ordered.sort((a, b) => Number(a.id) - Number(b.id));
+}
+
+function filteredSpells(classInfo) {
+  if (selectedLineId === "all") return classInfo.spells;
+  return classInfo.spells.filter((spell) => String(spell.group_id) === selectedLineId);
+}
+
 function selectSpell(spell, row) {
   selectedSpellId = spell.id;
   document.querySelectorAll(".spell-row.is-open").forEach((node) => node.classList.remove("is-open"));
@@ -89,13 +109,51 @@ function selectSpell(spell, row) {
   }
 }
 
+function renderLineFilter(classInfo) {
+  const lines = classLines(classInfo);
+  if (lines.length <= 1) return null;
+
+  const bar = el("div", "line-filter");
+  bar.setAttribute("role", "group");
+  bar.setAttribute("aria-label", "Spell line filter");
+
+  const options = [{ id: "all", name: "All lines" }, ...lines];
+  options.forEach((line) => {
+    const button = el("button", "line-filter-btn", line.name);
+    button.type = "button";
+    if (line.id === selectedLineId) button.classList.add("active");
+    button.addEventListener("click", () => {
+      selectedLineId = line.id;
+      lineByClass[classInfo.id] = selectedLineId;
+      selectedSpellId = "";
+      renderTable(classInfo);
+    });
+    bar.append(button);
+  });
+  return bar;
+}
+
 function renderTable(classInfo) {
+  const lines = classLines(classInfo);
+  if (selectedLineId !== "all" && !lines.some((line) => line.id === selectedLineId)) {
+    selectedLineId = "all";
+  }
+  lineByClass[classInfo.id] = selectedLineId;
+
+  const visible = filteredSpells(classInfo);
   spellList.replaceChildren();
   spellList.append(el("h1", "", classInfo.label));
-  const count = classInfo.spells.length;
-  spellList.append(
-    el("p", "spell-list-meta", `${count} castable splash spell${count === 1 ? "" : "s"}, highest level first.`)
-  );
+
+  const filter = renderLineFilter(classInfo);
+  if (filter) spellList.append(filter);
+
+  const count = visible.length;
+  const total = classInfo.spells.length;
+  const meta =
+    selectedLineId === "all" || lines.length <= 1
+      ? `${count} castable splash spell${count === 1 ? "" : "s"}, highest level first.`
+      : `${count} of ${total} spells in this line, highest level first.`;
+  spellList.append(el("p", "spell-list-meta", meta));
 
   const table = el("table", "spell-table");
   const thead = document.createElement("thead");
@@ -105,7 +163,7 @@ function renderTable(classInfo) {
   table.append(thead);
 
   const tbody = document.createElement("tbody");
-  classInfo.spells.forEach((spell) => {
+  visible.forEach((spell) => {
     const row = document.createElement("tr");
     row.className = "spell-row";
     row.tabIndex = 0;
@@ -156,12 +214,16 @@ function renderTable(classInfo) {
   table.append(tbody);
   spellList.append(table);
 
-  if (!selectedSpellId && classInfo.spells.length) {
-    const first = classInfo.spells[0];
+  if (!visible.length) {
+    selectedSpellId = "";
+    showEmptyCard();
+    return;
+  }
+
+  if (!selectedSpellId || !visible.some((spell) => spell.id === selectedSpellId)) {
+    const first = visible[0];
     const firstRow = tbody.querySelector(".spell-row");
     selectSpell(first, firstRow);
-  } else if (!classInfo.spells.some((spell) => spell.id === selectedSpellId)) {
-    showEmptyCard();
   }
 }
 
@@ -174,6 +236,7 @@ function renderNav() {
     button.addEventListener("click", () => {
       selectedClassId = classInfo.id;
       selectedSpellId = "";
+      selectedLineId = lineByClass[classInfo.id] || "all";
       history.replaceState(null, "", `#${classInfo.id}`);
       renderNav();
       renderTable(classInfo);
@@ -194,8 +257,18 @@ function applyHash() {
   const match = data.classes.find((item) => item.id === classId) || data.classes[0];
   selectedClassId = match.id;
   selectedSpellId = spellId;
-  if (spellId && !match.spells.some((spell) => spell.id === spellId)) {
-    selectedSpellId = "";
+  selectedLineId = lineByClass[match.id] || "all";
+  if (spellId) {
+    const spell = match.spells.find((item) => item.id === spellId);
+    if (!spell) {
+      selectedSpellId = "";
+    } else if (spell.group_id) {
+      // Keep All unless the user already picked a line for this class.
+      if (selectedLineId !== "all" && String(spell.group_id) !== selectedLineId) {
+        selectedLineId = "all";
+        lineByClass[match.id] = "all";
+      }
+    }
   }
   renderNav();
   renderTable(match);

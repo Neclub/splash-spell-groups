@@ -27,6 +27,13 @@ CLASSES = (
     {"id": "paladin", "label": "Paladin"},
     {"id": "shaman", "label": "Shaman"},
 )
+FALLBACK_GROUP_NAMES = {
+    100020550: "Healing Splash",
+    100020590: "Issuance of Holiness",
+    100030300: "Splash of Sanctification",
+    100100470: "Spiritual Surge",
+    100100530: "Ancient Alliance",
+}
 
 SLOT_RE = re.compile(r"Slot\s+\d+:\s*</b>\s*</td>\s*<td>(.*?)</td>", re.I | re.S)
 ROW_RE = re.compile(r"<b>\s*([^<]+?)\s*</b>\s*</td>\s*<td[^>]*>(.*?)</td>", re.I | re.S)
@@ -167,16 +174,38 @@ def cache_icon(icon_src):
     return f"icons/{leaf}"
 
 
-def newest_local_spells_us():
+def newest_local_file(pattern):
     if not LIVE_SPELL_DIR.is_dir():
         return None
-    files = sorted(LIVE_SPELL_DIR.glob("spells_us-*.txt"), key=lambda path: path.name, reverse=True)
+    files = sorted(LIVE_SPELL_DIR.glob(pattern), key=lambda path: path.name, reverse=True)
     return files[0] if files else None
+
+
+def load_group_names():
+    names = dict(FALLBACK_GROUP_NAMES)
+    dbstr = newest_local_file("dbstr_us-*.txt")
+    if dbstr is None:
+        return names
+    with dbstr.open(encoding="cp1252", errors="replace") as handle:
+        for line in handle:
+            parts = line.rstrip("\n").split("^")
+            if len(parts) < 3 or parts[1] != "27":
+                continue
+            if not parts[0].isdigit():
+                continue
+            group_id = int(parts[0])
+            if group_id in names or group_id in FALLBACK_GROUP_NAMES:
+                names[group_id] = parts[2]
+    return names
+
+
+def group_name(group_id, names):
+    return names.get(group_id) or FALLBACK_GROUP_NAMES.get(group_id) or str(group_id)
 
 
 def load_castable_spells():
     groups = group_ids()
-    local = newest_local_spells_us()
+    local = newest_local_file("spells_us-*.txt")
     if local is not None:
         print(f"Using local spell file {local.name}")
         return load_spells(local, groups)
@@ -187,6 +216,34 @@ def load_castable_spells():
         path = live_spells.download_spells_us(spell_file)
         print(f"Live spells_us path {path}")
         return load_spells(spell_file, groups)
+
+
+def class_lines(spells, names):
+    ordered = []
+    seen = set()
+    for spell in sorted(spells, key=lambda row: int(row["group_id"])):
+        group_id = int(spell["group_id"])
+        if group_id in seen:
+            continue
+        seen.add(group_id)
+        ordered.append({"id": str(group_id), "name": group_name(group_id, names)})
+    return ordered
+
+
+def entry_fields(spell, names, previous=None):
+    previous = previous or {}
+    group_id = int(spell["group_id"])
+    return {
+        "name": spell["name"],
+        "level": int(spell["level"]),
+        "id": str(spell["spell_id"]),
+        "group_id": str(group_id),
+        "group": group_name(group_id, names),
+        "icon": previous.get("icon", ""),
+        "url": spell_page_url(spell["spell_id"]),
+        "slots": previous.get("slots", []),
+        "details": previous.get("details", []),
+    }
 
 
 def castable_by_class(spells):
@@ -215,9 +272,10 @@ def fetch_spell_page(spell_id, retries=3):
     raise RuntimeError(f"Could not fetch spell {spell_id}: {last_error}")
 
 
-def build_entry(spell, previous=None):
+def build_entry(spell, names, previous=None):
     spell_id = str(spell["spell_id"])
     previous = previous or {}
+    base = entry_fields(spell, names, previous)
     try:
         html = fetch_spell_page(spell_id)
         slots, details = page_fields(html)
@@ -225,37 +283,57 @@ def build_entry(spell, previous=None):
         icon = cache_icon(icon_src) if icon_src else previous.get("icon", "")
         if not slots and not details and previous:
             print(f"  {spell_id}: empty page, keeping previous cached fields")
-            return {
-                "name": spell["name"],
-                "level": int(spell["level"]),
-                "id": spell_id,
-                "icon": previous.get("icon", icon),
-                "url": spell_page_url(spell_id),
-                "slots": previous.get("slots", []),
-                "details": previous.get("details", []),
-            }
-        return {
-            "name": spell["name"],
-            "level": int(spell["level"]),
-            "id": spell_id,
-            "icon": icon,
-            "url": spell_page_url(spell_id),
-            "slots": slots,
-            "details": details,
-        }
+            base["icon"] = previous.get("icon", icon)
+            base["slots"] = previous.get("slots", [])
+            base["details"] = previous.get("details", [])
+            return base
+        base["icon"] = icon
+        base["slots"] = slots
+        base["details"] = details
+        return base
     except Exception as exc:
         if previous:
             print(f"  {spell_id}: {exc}; keeping previous cached fields")
-            return {
-                "name": spell["name"],
-                "level": int(spell["level"]),
-                "id": spell_id,
-                "icon": previous.get("icon", ""),
-                "url": spell_page_url(spell_id),
-                "slots": previous.get("slots", []),
-                "details": previous.get("details", []),
-            }
+            return base
         raise
+
+
+def enrich_existing(names=None):
+    """Add group fields to data/spells.json without re-fetching EQResource pages."""
+    names = names or load_group_names()
+    spells = load_castable_spells()
+    previous = load_previous()
+    if not previous:
+        raise RuntimeError(f"{OUT_JSON} is missing. Run a full build first.")
+    by_class = castable_by_class(spells)
+    classes = []
+    total = 0
+    for class_info in CLASSES:
+        rows = by_class[class_info["label"]]
+        built = []
+        for spell in rows:
+            spell_id = str(spell["spell_id"])
+            cached = previous.get(spell_id)
+            if cached is None:
+                raise RuntimeError(f"Spell {spell_id} is not in {OUT_JSON}. Run a full build.")
+            entry = entry_fields(spell, names, cached)
+            entry["icon"] = cached.get("icon", "")
+            entry["slots"] = cached.get("slots", [])
+            entry["details"] = cached.get("details", [])
+            built.append(entry)
+            total += 1
+        classes.append(
+            {
+                "id": class_info["id"],
+                "label": class_info["label"],
+                "lines": class_lines(rows, names),
+                "spells": built,
+            }
+        )
+    payload = {"title": "Splash Spells", "classes": classes}
+    OUT_JSON.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    print(f"Enriched {OUT_JSON} ({total} castable spells)")
+    return 0
 
 
 def load_previous():
@@ -272,7 +350,12 @@ def load_previous():
     return previous
 
 
-def main():
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    names = load_group_names()
+    if "--enrich-only" in argv:
+        return enrich_existing(names)
+
     spells = load_castable_spells()
     by_class = castable_by_class(spells)
     previous = load_previous()
@@ -284,11 +367,18 @@ def main():
         built = []
         for index, spell in enumerate(rows, start=1):
             print(f"  [{index}/{len(rows)}] {spell['spell_id']} {spell['name']}")
-            entry = build_entry(spell, previous.get(str(spell["spell_id"])))
+            entry = build_entry(spell, names, previous.get(str(spell["spell_id"])))
             built.append(entry)
             total += 1
             time.sleep(0.35)
-        classes.append({"id": class_info["id"], "label": class_info["label"], "spells": built})
+        classes.append(
+            {
+                "id": class_info["id"],
+                "label": class_info["label"],
+                "lines": class_lines(rows, names),
+                "spells": built,
+            }
+        )
 
     payload = {"title": "Splash Spells", "classes": classes}
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)

@@ -4,11 +4,23 @@
     {
       "id": "cleric",
       "label": "Cleric",
+      "lines": [
+        {
+          "id": "100020550",
+          "name": "Healing Splash"
+        },
+        {
+          "id": "100020590",
+          "name": "Issuance of Holiness"
+        }
+      ],
       "spells": [
         {
           "name": "Flourishing Splash",
           "level": 130,
           "id": "71181",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=71181&source=live",
           "slots": [
@@ -93,6 +105,8 @@
           "name": "Flourishing Splash Rk. II",
           "level": 130,
           "id": "71182",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=71182&source=live",
           "slots": [
@@ -177,6 +191,8 @@
           "name": "Flourishing Splash Rk. III",
           "level": 130,
           "id": "71183",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=71183&source=live",
           "slots": [
@@ -261,6 +277,8 @@
           "name": "Issuance of Eminence",
           "level": 130,
           "id": "71187",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=71187&source=live",
           "slots": [
@@ -337,6 +355,8 @@
           "name": "Issuance of Eminence Rk. II",
           "level": 130,
           "id": "71188",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=71188&source=live",
           "slots": [
@@ -413,6 +433,8 @@
           "name": "Issuance of Eminence Rk. III",
           "level": 130,
           "id": "71189",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=71189&source=live",
           "slots": [
@@ -489,6 +511,8 @@
           "name": "Acceptance Splash",
           "level": 125,
           "id": "66204",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=66204&source=live",
           "slots": [
@@ -573,6 +597,8 @@
           "name": "Acceptance Splash Rk. II",
           "level": 125,
           "id": "66205",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=66205&source=live",
           "slots": [
@@ -657,6 +683,8 @@
           "name": "Acceptance Splash Rk. III",
           "level": 125,
           "id": "66206",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=66206&source=live",
           "slots": [
@@ -741,6 +769,8 @@
           "name": "Issuance of Heroism",
           "level": 123,
           "id": "66213",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=66213&source=live",
           "slots": [
@@ -817,6 +847,8 @@
           "name": "Issuance of Heroism Rk. II",
           "level": 123,
           "id": "66214",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=66214&source=live",
           "slots": [
@@ -893,6 +925,8 @@
           "name": "Issuance of Heroism Rk. III",
           "level": 123,
           "id": "66215",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=66215&source=live",
           "slots": [
@@ -969,6 +1003,8 @@
           "name": "Refreshing Splash",
           "level": 120,
           "id": "62275",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=62275&source=live",
           "slots": [
@@ -1053,6 +1089,8 @@
           "name": "Refreshing Splash Rk. II",
           "level": 120,
           "id": "62276",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=62276&source=live",
           "slots": [
@@ -1137,6 +1175,8 @@
           "name": "Refreshing Splash Rk. III",
           "level": 120,
           "id": "62277",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=62277&source=live",
           "slots": [
@@ -1221,6 +1261,8 @@
           "name": "Issuance of Conviction",
           "level": 118,
           "id": "62158",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=62158&source=live",
           "slots": [
@@ -1297,6 +1339,8 @@
           "name": "Issuance of Conviction Rk. II",
           "level": 118,
           "id": "62159",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=62159&source=live",
           "slots": [
@@ -1373,6 +1417,8 @@
           "name": "Issuance of Conviction Rk. III",
           "level": 118,
           "id": "62160",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=62160&source=live",
           "slots": [
@@ -1449,6 +1495,8 @@
           "name": "Restoring Splash",
           "level": 115,
           "id": "58745",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=58745&source=live",
           "slots": [
@@ -1533,6 +1581,8 @@
           "name": "Restoring Splash Rk. II",
           "level": 115,
           "id": "58746",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=58746&source=live",
           "slots": [
@@ -1617,6 +1667,8 @@
           "name": "Restoring Splash Rk. III",
           "level": 115,
           "id": "58747",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=58747&source=live",
           "slots": [
@@ -1701,6 +1753,8 @@
           "name": "Issuance of Sincerity",
           "level": 113,
           "id": "58666",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=58666&source=live",
           "slots": [
@@ -1777,6 +1831,8 @@
           "name": "Issuance of Sincerity Rk. II",
           "level": 113,
           "id": "58667",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=58667&source=live",
           "slots": [
@@ -1853,6 +1909,8 @@
           "name": "Issuance of Sincerity Rk. III",
           "level": 113,
           "id": "58668",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=58668&source=live",
           "slots": [
@@ -1929,6 +1987,8 @@
           "name": "Mending Splash",
           "level": 110,
           "id": "55272",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=55272&source=live",
           "slots": [
@@ -2013,6 +2073,8 @@
           "name": "Mending Splash Rk. II",
           "level": 110,
           "id": "55273",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=55273&source=live",
           "slots": [
@@ -2097,6 +2159,8 @@
           "name": "Mending Splash Rk. III",
           "level": 110,
           "id": "55274",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=55274&source=live",
           "slots": [
@@ -2181,6 +2245,8 @@
           "name": "Issuance of Mercy",
           "level": 108,
           "id": "55190",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=55190&source=live",
           "slots": [
@@ -2257,6 +2323,8 @@
           "name": "Issuance of Mercy Rk. II",
           "level": 108,
           "id": "55191",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=55191&source=live",
           "slots": [
@@ -2333,6 +2401,8 @@
           "name": "Issuance of Mercy Rk. III",
           "level": 108,
           "id": "55192",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=55192&source=live",
           "slots": [
@@ -2409,6 +2479,8 @@
           "name": "Convalescent Splash",
           "level": 105,
           "id": "43238",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=43238&source=live",
           "slots": [
@@ -2493,6 +2565,8 @@
           "name": "Convalescent Splash Rk. II",
           "level": 105,
           "id": "43239",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=43239&source=live",
           "slots": [
@@ -2577,6 +2651,8 @@
           "name": "Convalescent Splash Rk. III",
           "level": 105,
           "id": "43240",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=43240&source=live",
           "slots": [
@@ -2661,6 +2737,8 @@
           "name": "Issuance of Spirit",
           "level": 103,
           "id": "43166",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=43166&source=live",
           "slots": [
@@ -2737,6 +2815,8 @@
           "name": "Issuance of Spirit Rk. II",
           "level": 103,
           "id": "43167",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=43167&source=live",
           "slots": [
@@ -2813,6 +2893,8 @@
           "name": "Issuance of Spirit Rk. III",
           "level": 103,
           "id": "43168",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=43168&source=live",
           "slots": [
@@ -2889,6 +2971,8 @@
           "name": "Reforming Splash",
           "level": 100,
           "id": "34238",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=34238&source=live",
           "slots": [
@@ -2973,6 +3057,8 @@
           "name": "Reforming Splash Rk. II",
           "level": 100,
           "id": "34239",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=34239&source=live",
           "slots": [
@@ -3057,6 +3143,8 @@
           "name": "Reforming Splash Rk. III",
           "level": 100,
           "id": "34240",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=34240&source=live",
           "slots": [
@@ -3141,6 +3229,8 @@
           "name": "Issuance of Grace",
           "level": 98,
           "id": "34172",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=34172&source=live",
           "slots": [
@@ -3217,6 +3307,8 @@
           "name": "Issuance of Grace Rk. II",
           "level": 98,
           "id": "34173",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=34173&source=live",
           "slots": [
@@ -3293,6 +3385,8 @@
           "name": "Issuance of Grace Rk. III",
           "level": 98,
           "id": "34174",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=34174&source=live",
           "slots": [
@@ -3369,6 +3463,8 @@
           "name": "Rejuvenating Splash",
           "level": 95,
           "id": "28269",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=28269&source=live",
           "slots": [
@@ -3453,6 +3549,8 @@
           "name": "Rejuvenating Splash Rk. II",
           "level": 95,
           "id": "28270",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=28270&source=live",
           "slots": [
@@ -3537,6 +3635,8 @@
           "name": "Rejuvenating Splash Rk. III",
           "level": 95,
           "id": "28271",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=28271&source=live",
           "slots": [
@@ -3621,6 +3721,8 @@
           "name": "Issuance of Faith",
           "level": 93,
           "id": "28185",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=28185&source=live",
           "slots": [
@@ -3697,6 +3799,8 @@
           "name": "Issuance of Faith Rk. II",
           "level": 93,
           "id": "28186",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=28186&source=live",
           "slots": [
@@ -3773,6 +3877,8 @@
           "name": "Issuance of Faith Rk. III",
           "level": 93,
           "id": "28187",
+          "group_id": "100020590",
+          "group": "Issuance of Holiness",
           "icon": "icons/10Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=28187&source=live",
           "slots": [
@@ -3849,6 +3955,8 @@
           "name": "Healing Splash",
           "level": 90,
           "id": "25222",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=25222&source=live",
           "slots": [
@@ -3933,6 +4041,8 @@
           "name": "Healing Splash Rk. II",
           "level": 90,
           "id": "25223",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=25223&source=live",
           "slots": [
@@ -4017,6 +4127,8 @@
           "name": "Healing Splash Rk. III",
           "level": 90,
           "id": "25224",
+          "group_id": "100020550",
+          "group": "Healing Splash",
           "icon": "icons/99Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=25224&source=live",
           "slots": [
@@ -4102,11 +4214,19 @@
     {
       "id": "paladin",
       "label": "Paladin",
+      "lines": [
+        {
+          "id": "100030300",
+          "name": "Splash of Sanctification"
+        }
+      ],
       "spells": [
         {
           "name": "Splash of Eminence",
           "level": 128,
           "id": "71333",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=71333&source=live",
           "slots": [
@@ -4205,6 +4325,8 @@
           "name": "Splash of Eminence Rk. II",
           "level": 128,
           "id": "71334",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=71334&source=live",
           "slots": [
@@ -4303,6 +4425,8 @@
           "name": "Splash of Eminence Rk. III",
           "level": 128,
           "id": "71335",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=71335&source=live",
           "slots": [
@@ -4401,6 +4525,8 @@
           "name": "Splash of Heroism",
           "level": 123,
           "id": "66362",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=66362&source=live",
           "slots": [
@@ -4499,6 +4625,8 @@
           "name": "Splash of Heroism Rk. II",
           "level": 123,
           "id": "66363",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=66363&source=live",
           "slots": [
@@ -4597,6 +4725,8 @@
           "name": "Splash of Heroism Rk. III",
           "level": 123,
           "id": "66364",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=66364&source=live",
           "slots": [
@@ -4695,6 +4825,8 @@
           "name": "Splash of Repentance",
           "level": 118,
           "id": "62388",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=62388&source=live",
           "slots": [
@@ -4793,6 +4925,8 @@
           "name": "Splash of Repentance Rk. II",
           "level": 118,
           "id": "62389",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=62389&source=live",
           "slots": [
@@ -4891,6 +5025,8 @@
           "name": "Splash of Repentance Rk. III",
           "level": 118,
           "id": "62390",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=62390&source=live",
           "slots": [
@@ -4989,6 +5125,8 @@
           "name": "Splash of Exaltation",
           "level": 113,
           "id": "58868",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=58868&source=live",
           "slots": [
@@ -5087,6 +5225,8 @@
           "name": "Splash of Exaltation Rk. II",
           "level": 113,
           "id": "58869",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=58869&source=live",
           "slots": [
@@ -5185,6 +5325,8 @@
           "name": "Splash of Exaltation Rk. III",
           "level": 113,
           "id": "58870",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=58870&source=live",
           "slots": [
@@ -5283,6 +5425,8 @@
           "name": "Splash of Depuration",
           "level": 108,
           "id": "55422",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=55422&source=live",
           "slots": [
@@ -5381,6 +5525,8 @@
           "name": "Splash of Depuration Rk. II",
           "level": 108,
           "id": "55423",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=55423&source=live",
           "slots": [
@@ -5479,6 +5625,8 @@
           "name": "Splash of Depuration Rk. III",
           "level": 108,
           "id": "55424",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=55424&source=live",
           "slots": [
@@ -5577,6 +5725,8 @@
           "name": "Splash of Atonement",
           "level": 103,
           "id": "43370",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=43370&source=live",
           "slots": [
@@ -5675,6 +5825,8 @@
           "name": "Splash of Atonement Rk. II",
           "level": 103,
           "id": "43371",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=43371&source=live",
           "slots": [
@@ -5773,6 +5925,8 @@
           "name": "Splash of Atonement Rk. III",
           "level": 103,
           "id": "43372",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=43372&source=live",
           "slots": [
@@ -5871,6 +6025,8 @@
           "name": "Splash of Cleansing",
           "level": 98,
           "id": "34410",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=34410&source=live",
           "slots": [
@@ -5969,6 +6125,8 @@
           "name": "Splash of Cleansing Rk. II",
           "level": 98,
           "id": "34411",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=34411&source=live",
           "slots": [
@@ -6067,6 +6225,8 @@
           "name": "Splash of Cleansing Rk. III",
           "level": 98,
           "id": "34412",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=34412&source=live",
           "slots": [
@@ -6165,6 +6325,8 @@
           "name": "Splash of Purification",
           "level": 93,
           "id": "28407",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=28407&source=live",
           "slots": [
@@ -6263,6 +6425,8 @@
           "name": "Splash of Purification Rk. II",
           "level": 93,
           "id": "28408",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=28408&source=live",
           "slots": [
@@ -6361,6 +6525,8 @@
           "name": "Splash of Purification Rk. III",
           "level": 93,
           "id": "28409",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=28409&source=live",
           "slots": [
@@ -6459,6 +6625,8 @@
           "name": "Splash of Sanctification",
           "level": 83,
           "id": "19853",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=19853&source=live",
           "slots": [
@@ -6557,6 +6725,8 @@
           "name": "Splash of Sanctification Rk. II",
           "level": 83,
           "id": "19854",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=19854&source=live",
           "slots": [
@@ -6655,6 +6825,8 @@
           "name": "Splash of Sanctification Rk. III",
           "level": 83,
           "id": "19855",
+          "group_id": "100030300",
+          "group": "Splash of Sanctification",
           "icon": "icons/41Target_Ring_AE0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=19855&source=live",
           "slots": [
@@ -6754,11 +6926,23 @@
     {
       "id": "shaman",
       "label": "Shaman",
+      "lines": [
+        {
+          "id": "100100470",
+          "name": "Spiritual Surge"
+        },
+        {
+          "id": "100100530",
+          "name": "Ancient Alliance"
+        }
+      ],
       "spells": [
         {
           "name": "Spiritual Surge V",
           "level": 128,
           "id": "74383",
+          "group_id": "100100470",
+          "group": "Spiritual Surge",
           "icon": "icons/99Target_AE3.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=74383&source=live",
           "slots": [
@@ -6844,6 +7028,8 @@
           "name": "Spiritual Surge V Rk. II",
           "level": 128,
           "id": "74384",
+          "group_id": "100100470",
+          "group": "Spiritual Surge",
           "icon": "icons/99Target_AE3.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=74384&source=live",
           "slots": [
@@ -6929,6 +7115,8 @@
           "name": "Spiritual Surge V Rk. III",
           "level": 128,
           "id": "74385",
+          "group_id": "100100470",
+          "group": "Spiritual Surge",
           "icon": "icons/99Target_AE3.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=74385&source=live",
           "slots": [
@@ -7014,6 +7202,8 @@
           "name": "Ancient Covariance",
           "level": 123,
           "id": "70423",
+          "group_id": "100100530",
+          "group": "Ancient Alliance",
           "icon": "icons/66Single0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=70423&source=live",
           "slots": [
@@ -7123,6 +7313,8 @@
           "name": "Ancient Covariance Rk. II",
           "level": 123,
           "id": "70424",
+          "group_id": "100100530",
+          "group": "Ancient Alliance",
           "icon": "icons/66Single0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=70424&source=live",
           "slots": [
@@ -7232,6 +7424,8 @@
           "name": "Ancient Covariance Rk. III",
           "level": 123,
           "id": "70425",
+          "group_id": "100100530",
+          "group": "Ancient Alliance",
           "icon": "icons/66Single0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=70425&source=live",
           "slots": [
@@ -7341,6 +7535,8 @@
           "name": "Spiritual Shower",
           "level": 118,
           "id": "65397",
+          "group_id": "100100470",
+          "group": "Spiritual Surge",
           "icon": "icons/99Target_AE3.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=65397&source=live",
           "slots": [
@@ -7426,6 +7622,8 @@
           "name": "Spiritual Shower Rk. II",
           "level": 118,
           "id": "65398",
+          "group_id": "100100470",
+          "group": "Spiritual Surge",
           "icon": "icons/99Target_AE3.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=65398&source=live",
           "slots": [
@@ -7511,6 +7709,8 @@
           "name": "Spiritual Shower Rk. III",
           "level": 118,
           "id": "65399",
+          "group_id": "100100470",
+          "group": "Spiritual Surge",
           "icon": "icons/99Target_AE3.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=65399&source=live",
           "slots": [
@@ -7596,6 +7796,8 @@
           "name": "Ancient Coalition",
           "level": 113,
           "id": "61412",
+          "group_id": "100100530",
+          "group": "Ancient Alliance",
           "icon": "icons/66Single0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=61412&source=live",
           "slots": [
@@ -7705,6 +7907,8 @@
           "name": "Ancient Coalition Rk. II",
           "level": 113,
           "id": "61413",
+          "group_id": "100100530",
+          "group": "Ancient Alliance",
           "icon": "icons/66Single0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=61413&source=live",
           "slots": [
@@ -7814,6 +8018,8 @@
           "name": "Ancient Coalition Rk. III",
           "level": 113,
           "id": "61414",
+          "group_id": "100100530",
+          "group": "Ancient Alliance",
           "icon": "icons/66Single0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=61414&source=live",
           "slots": [
@@ -7923,6 +8129,8 @@
           "name": "Spiritual Squall",
           "level": 110,
           "id": "58117",
+          "group_id": "100100470",
+          "group": "Spiritual Surge",
           "icon": "icons/99Target_AE3.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=58117&source=live",
           "slots": [
@@ -8008,6 +8216,8 @@
           "name": "Spiritual Squall Rk. II",
           "level": 110,
           "id": "58118",
+          "group_id": "100100470",
+          "group": "Spiritual Surge",
           "icon": "icons/99Target_AE3.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=58118&source=live",
           "slots": [
@@ -8093,6 +8303,8 @@
           "name": "Spiritual Squall Rk. III",
           "level": 110,
           "id": "58119",
+          "group_id": "100100470",
+          "group": "Spiritual Surge",
           "icon": "icons/99Target_AE3.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=58119&source=live",
           "slots": [
@@ -8178,6 +8390,8 @@
           "name": "Spiritual Swell",
           "level": 105,
           "id": "49199",
+          "group_id": "100100470",
+          "group": "Spiritual Surge",
           "icon": "icons/99Target_AE3.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=49199&source=live",
           "slots": [
@@ -8263,6 +8477,8 @@
           "name": "Spiritual Swell Rk. II",
           "level": 105,
           "id": "49200",
+          "group_id": "100100470",
+          "group": "Spiritual Surge",
           "icon": "icons/99Target_AE3.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=49200&source=live",
           "slots": [
@@ -8348,6 +8564,8 @@
           "name": "Spiritual Swell Rk. III",
           "level": 105,
           "id": "49201",
+          "group_id": "100100470",
+          "group": "Spiritual Surge",
           "icon": "icons/99Target_AE3.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=49201&source=live",
           "slots": [
@@ -8433,6 +8651,8 @@
           "name": "Ancient Alliance",
           "level": 103,
           "id": "50247",
+          "group_id": "100100530",
+          "group": "Ancient Alliance",
           "icon": "icons/66Single0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=50247&source=live",
           "slots": [
@@ -8542,6 +8762,8 @@
           "name": "Ancient Alliance Rk. II",
           "level": 103,
           "id": "50248",
+          "group_id": "100100530",
+          "group": "Ancient Alliance",
           "icon": "icons/66Single0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=50248&source=live",
           "slots": [
@@ -8651,6 +8873,8 @@
           "name": "Ancient Alliance Rk. III",
           "level": 103,
           "id": "50249",
+          "group_id": "100100530",
+          "group": "Ancient Alliance",
           "icon": "icons/66Single0.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=50249&source=live",
           "slots": [
@@ -8760,6 +8984,8 @@
           "name": "Spiritual Surge",
           "level": 100,
           "id": "40333",
+          "group_id": "100100470",
+          "group": "Spiritual Surge",
           "icon": "icons/99Target_AE3.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=40333&source=live",
           "slots": [
@@ -8845,6 +9071,8 @@
           "name": "Spiritual Surge Rk. II",
           "level": 100,
           "id": "40334",
+          "group_id": "100100470",
+          "group": "Spiritual Surge",
           "icon": "icons/99Target_AE3.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=40334&source=live",
           "slots": [
@@ -8930,6 +9158,8 @@
           "name": "Spiritual Surge Rk. III",
           "level": 100,
           "id": "40335",
+          "group_id": "100100470",
+          "group": "Spiritual Surge",
           "icon": "icons/99Target_AE3.jpg",
           "url": "https://spells.eqresource.com/spells.php?id=40335&source=live",
           "slots": [
