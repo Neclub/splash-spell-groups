@@ -80,6 +80,18 @@ body {
   flex-direction: column;
   gap: 8px;
   padding: 0 10px 24px;
+  flex: 1;
+}
+
+.visitor-count {
+  margin-top: auto;
+  padding: 14px 18px 18px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
 }
 
 .nav-btn {

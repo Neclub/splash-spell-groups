@@ -17,6 +17,7 @@
       </div>
     </div>
     <nav id="navList" aria-label="Classes"></nav>
+    <div id="visitor-count" class="visitor-count" title="Unique visitors" aria-live="polite"></div>
   </aside>
   <main id="content">
     <article id="spell-list" class="spell-list">
@@ -31,5 +32,21 @@
   </aside>
 </div>
 <script src="js/app.js"></script>
+<script
+  data-goatcounter="https://neclub.goatcounter.com/count"
+  async
+  src="https://gc.zgo.at/count.js"></script>
+<script>
+  fetch("https://neclub.goatcounter.com/counter/TOTAL.json")
+    .then((response) => {
+      if (!response.ok) throw new Error("counter unavailable");
+      return response.json();
+    })
+    .then((data) => {
+      const node = document.getElementById("visitor-count");
+      if (node && data.count != null) node.textContent = data.count;
+    })
+    .catch(() => {});
+</script>
 </body>
 </html>
