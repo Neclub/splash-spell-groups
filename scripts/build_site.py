@@ -9,7 +9,7 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
 
@@ -220,7 +220,24 @@ def load_castable_spells():
 
 
 def updated_stamp():
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    """Calendar date in US Central time (America/Chicago)."""
+    try:
+        from zoneinfo import ZoneInfo
+
+        return datetime.now(ZoneInfo("America/Chicago")).strftime("%Y-%m-%d")
+    except Exception:
+        # Fallback when tzdata is missing: CST is UTC-6, CDT is UTC-5.
+        utc = datetime.now(timezone.utc)
+        year = utc.year
+        # 2nd Sunday in March 02:00 → 1st Sunday in November 02:00 (US rules).
+        dst_start = datetime(year, 3, 8, 2, tzinfo=timezone.utc)
+        while dst_start.weekday() != 6:
+            dst_start += timedelta(days=1)
+        dst_end = datetime(year, 11, 1, 2, tzinfo=timezone.utc)
+        while dst_end.weekday() != 6:
+            dst_end += timedelta(days=1)
+        offset = timedelta(hours=-5) if dst_start <= utc < dst_end else timedelta(hours=-6)
+        return (utc + offset).strftime("%Y-%m-%d")
 
 
 def class_lines(spells, names):
