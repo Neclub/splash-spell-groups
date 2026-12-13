@@ -9,6 +9,7 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 
@@ -218,6 +219,10 @@ def load_castable_spells():
         return load_spells(spell_file, groups)
 
 
+def updated_stamp():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
 def class_lines(spells, names):
     ordered = []
     seen = set()
@@ -330,7 +335,7 @@ def enrich_existing(names=None):
                 "spells": built,
             }
         )
-    payload = {"title": "Splash Spells", "classes": classes}
+    payload = {"title": "Splash Spells", "updated": updated_stamp(), "classes": classes}
     OUT_JSON.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print(f"Enriched {OUT_JSON} ({total} castable spells)")
     return 0
@@ -380,7 +385,7 @@ def main(argv=None):
             }
         )
 
-    payload = {"title": "Splash Spells", "classes": classes}
+    payload = {"title": "Splash Spells", "updated": updated_stamp(), "classes": classes}
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {OUT_JSON} ({total} castable spells)")

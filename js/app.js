@@ -274,6 +274,12 @@ function applyHash() {
   renderTable(match);
 }
 
+function showUpdated(value) {
+  const node = document.getElementById("last-updated");
+  if (!node || !value) return;
+  node.textContent = `Last updated ${value}`;
+}
+
 async function start() {
   try {
     const response = await fetch("data/spells.json");
@@ -291,6 +297,7 @@ async function start() {
     showEmptyCard();
     return;
   }
+  showUpdated(data.updated);
   applyHash();
   window.addEventListener("hashchange", applyHash);
 }

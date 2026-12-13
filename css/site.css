@@ -67,6 +67,14 @@ body {
   color: var(--text);
 }
 
+.brand-updated {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
 .brand-link {
   display: inline-block;
   margin-top: 8px;
