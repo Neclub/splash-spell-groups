@@ -2,7 +2,7 @@
 
 This project is a catalog of five EverQuest player spell lines. Each line is a ground-targeted or target-centered heal, cure, or heal-trigger spell, and later expansions keep adding ranks under the same group id while often changing the spell’s name.
 
-There is no application in this folder. The project is the source data, the five group ids, and the workbook built from them.
+The project keeps the five group ids, the workbook built from them, and a static website that lists the castable Cleric, Paladin, and Shaman spells with cached EQResource details. The public site is https://neclub.github.io/splash-spell-groups/ once GitHub Pages is enabled for this repo (Settings → Pages → Deploy from `main` / `/`).
 
 ## What the project keeps
 
@@ -67,10 +67,37 @@ The workbook matches the live client downloaded on 2026-12-12: **141** spells. C
 
 No other spell in the five lines was added, removed, or renamed. The other four lines are the same in both files.
 
+## Website
+
+`index.html` is three columns, modeled on the Favors of Fortune Raids site:
+
+1. **Sidebar.** Brand, a link to the spreadsheet release, and class tabs for Cleric, Paladin, and Shaman.
+2. **Spell table.** One flat Name / Level table for the selected class, sorted highest level to lowest, then by spell ID. Companion spells are omitted.
+3. **Spell panel.** Icon, name, live ID, effect slots, and detail rows from the cached EQResource page. Selecting or hovering a row fills the panel. Spell name links open EQResource in a new tab; icons and detail text are served from this repo.
+
+`js/app.js` loads `data/spells.json` once. There is no visitor-side build step. Open the site through GitHub Pages or a local web server; a plain `file://` open can fail because browsers block `fetch` of a local JSON file.
+
+`scripts/build_site.py` rebuilds the site catalog:
+
+1. Read the five group ids and collect castable Cleric / Paladin / Shaman rows from the newest local `Spell Data/Live Spell Data/spells_us-*.txt`, or download live `spells_us.txt` when no local file is present.
+2. Fetch each spell’s EQResource live page and parse slots, detail rows, and the icon path the same way the FoF Raids site does.
+3. Download each distinct icon into `icons/` (`.jpe` is saved as `.jpg`).
+4. Write `data/spells.json` with relative icon paths such as `icons/99Target_Ring_AE0.jpg`.
+
+```text
+py -3 scripts/build_site.py
+```
+
 ## Files
 
 | Path | Role |
 | --- | --- |
+| `index.html` | Page shell: class sidebar, spell table, spell panel. |
+| `css/site.css` | Dark layout for the website. |
+| `js/app.js` | Loads `data/spells.json` and renders the site. |
+| `data/spells.json` | Cached castable spell catalog for the website. |
+| `icons/` | Cached EQResource spell icons committed for GitHub Pages. |
+| `scripts/build_site.py` | Rebuilds `data/spells.json` and `icons/`. |
 | `Spell Groups/Spell Group.txt` | The five group ids. |
 | `Spell Groups/Splash Spells.xlsx` | The catalog. One row per spell in those groups. |
 | `Spell Data/Live Spell Data/spells_us-2026-12-12.txt` | Current live spell definitions, downloaded 2026-12-12. 72,116 lines, 166 fields each. |
@@ -199,14 +226,16 @@ The 2026-10-19 live snapshot has 12 Spiritual Surge rows and 138 spells total. I
 
 ## GitHub Action
 
-`.github/workflows/weekly-spell-update.yml` checks the live client every Wednesday and pushes the spreadsheet when those five lines change. It follows the same shape as the Favors of Fortune raids spell check: fingerprint the Daybreak live manifest, update only when that fingerprint changed, and save the fingerprint only after the update succeeds.
+`.github/workflows/weekly-spell-update.yml` checks the live client every Wednesday and pushes the spreadsheet and website data when those five lines change. It follows the same shape as the Favors of Fortune raids spell check: fingerprint the Daybreak live manifest, update only when that fingerprint changed, and save the fingerprint only after the update succeeds.
 
 - Cron: `0 18 * * 3`. That is Wednesday at 18:00 UTC, noon US Central Standard Time. During daylight saving time it is 1:00 PM Central. GitHub cron is UTC and may start a few minutes late.
 - `workflow_dispatch` runs it immediately from the Actions tab, even when the spell files have not changed.
 - `contents: write` so the job can commit.
 
-`scripts/check_patch.py` compares the four live file paths in the manifest to `data/patch_state.json`. When the fingerprint changed, `scripts/update_spreadsheet.py` downloads `spells_us.txt`, compares the five group ids in `Spell Groups/Spell Group.txt` to the workbook, and rewrites `Spell Groups/Splash Spells.xlsx` only when a spell was added, removed, or renamed. The raw client files are not committed. `Spell Data/` stays on this machine.
+`scripts/check_patch.py` compares the four live file paths in the manifest to `data/patch_state.json`. When the fingerprint changed, `scripts/update_spreadsheet.py` downloads `spells_us.txt`, compares the five group ids in `Spell Groups/Spell Group.txt` to the workbook, and rewrites `Spell Groups/Splash Spells.xlsx` only when a spell was added, removed, or renamed. The raw client files are not committed. `Spell Data/` stays on this machine. After a successful spreadsheet step, `scripts/build_site.py` refreshes `data/spells.json` and `icons/` from EQResource live pages.
 
-The job commits as `Neclub <18217817+Neclub@users.noreply.github.com>`. If the spreadsheet changed, the message is `Update the splash spell spreadsheet from the live spell files.` If the live files changed but these five lines did not, the message is `Record the live spell file version after the update.` A failed download leaves `data/patch_state.json` alone, so the next Wednesday tries again.
+The job commits as `Neclub <18217817+Neclub@users.noreply.github.com>`. Staged paths include the spreadsheet, `data/patch_state.json`, `data/spells.json`, and `icons/`. If the spreadsheet changed, the message is `Update the splash spell spreadsheet from the live spell files.` If only the website data or icons changed, the message is `Update the splash spell website from the live spell pages.` If the live files changed but these five lines did not, the message is `Record the live spell file version after the update.` A failed download leaves `data/patch_state.json` alone, so the next Wednesday tries again.
 
 After a successful check, the job publishes one GitHub release, tag `splash-spells`. The title is `Splash spells — last checked YYYY-MM-DD`, using the UTC date of that run. The asset is `Splash Spells.xlsx`. The next successful check replaces the file and updates the title, including weeks when the five lines did not change. A failed check leaves the previous release in place.
+
+GitHub Pages should deploy from the `main` branch root so `index.html` is the site home. Enable that once under Settings → Pages if it is not already on.
